@@ -44,9 +44,8 @@ export default function Navbar({ theme, onToggleTheme }) {
             'text-[#18181B] dark:text-[#F5F5F0]'
           )}
         >
-          <span className="text-[#A67C2E] dark:text-[#E5C158]">Vincent</span>
-          <span>Timothy</span>
-          <span className="text-[#A67C2E] dark:text-[#E5C158]">D</span>
+          <span>Vincentim</span>
+          <span className="text-[#A67C2E] dark:text-[#E5C158]">27</span>
         </a>
 
         {/* Desktop navigation links + Sun/Moon toggle on the far right (lg:) */}

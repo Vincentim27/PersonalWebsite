@@ -7,7 +7,7 @@
  */
 
 export const PROFILE_DATA = {
-  brandName: 'VincentTimothyD',
+  brandName: 'Vincentim27',
   firstName: 'Vincent',
   fullName: 'Vincent Timothy Djaja',
   roleTitle: 'Data Scientist · Business Analyst · AI Solutions',
