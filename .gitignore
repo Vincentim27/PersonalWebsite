@@ -1,0 +1,53 @@
+# Dependencies (npm)
+node_modules/
+# .pnp
+# .pnp.js
+
+# Build outputs (Vite)
+dist/
+# dist-ssr/
+# build/
+*.local
+
+# Environment variables (uncomment jika nanti menambahkan file .env)
+# .env
+# .env.local
+# .env.*.local
+
+# Logs
+npm-debug.log*
+# logs/
+# *.log
+# yarn-debug.log*
+# yarn-error.log*
+# pnpm-debug.log*
+# lerna-debug.log*
+
+# Coverage & test artifacts (uncomment jika nanti memakai testing framework)
+# coverage/
+# .nyc_output/
+
+# Cache & temp files
+.vite/
+# .cache/
+# .eslintcache
+# *.tsbuildinfo
+
+# Editor / IDE (uncomment jika ada konfigurasi lokal editor)
+# .vscode/*
+# !.vscode/extensions.json
+# .idea/
+# *.suo
+# *.ntvs*
+# *.njsproj
+# *.sln
+# *.sw?
+
+# OS generated files (macOS)
+.DS_Store
+.DS_Store?
+._*
+# .Spotlight-V100
+# .Trashes
+# Thumbs.db
+
