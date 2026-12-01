@@ -1,6 +1,7 @@
 import { Mail, MapPin } from 'lucide-react';
 import { CONTACT_DATA, PROFILE_DATA } from '../data/portfolioData';
 import { cn } from '../utils/cn';
+import Reveal from './Reveal';
 
 /** Inline SVG icons for GitHub and LinkedIn (lucide-react v1 removed brand icons). */
 function GitHubIcon({ className }) {
@@ -71,9 +72,10 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="border-t border-[#E6E2D8] px-6 py-20 lg:px-8 lg:py-24 dark:border-white/8"
+      className="overflow-x-hidden border-t border-[#E6E2D8] px-6 py-20 lg:px-8 lg:py-24 dark:border-white/8"
     >
-      <div className="mx-auto max-w-6xl">
+      <Reveal direction="up">
+        <div className="mx-auto max-w-6xl">
         <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           {/* Closing invitation */}
           <div className="max-w-xl">
@@ -142,7 +144,8 @@ export default function Footer() {
             Built with React & Tailwind CSS
           </span>
         </div>
-      </div>
+        </div>
+      </Reveal>
     </footer>
   );
 }

@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { ExternalLink, Layers, ShieldCheck, X } from 'lucide-react';
+import { ExternalLink, Image as ImageIcon, Layers } from 'lucide-react';
 import { FEATURED_PROJECT, SECONDARY_PROJECTS } from '../data/portfolioData';
 import { cn } from '../utils/cn';
+import Reveal from './Reveal';
 
 /** Inline SVG icon for GitHub (lucide-react v1 removed brand icons). */
 function GitHubIcon({ className }) {
@@ -23,294 +23,321 @@ function GitHubIcon({ className }) {
 }
 
 /**
- * Projects Component (Bento Grid Layout)
+ * Projects Component
  *
- * - Top full-width featured card (`lg:col-span-2`): AutoBurse AI.
- * - Bottom 2-column row (`lg:col-span-1` each): Customer Complaints Classification (NLP)
- *   and Annual Business Report from CV_Vincent.pdf.
+ * Stacked 2-column project cards (left column: visual preview / reserved slot,
+ * right column: project details & links) for AutoBurse AI, NLP Complaints,
+ * and Superstore Business Report.
  */
 export default function Projects() {
-  const [demoModalOpen, setDemoModalOpen] = useState(false);
-
   return (
     <section
       id="projects"
-      className="border-t border-[#E6E2D8] px-6 py-20 lg:px-8 lg:py-28 dark:border-white/8"
+      className="overflow-x-hidden border-t border-[#E6E2D8] px-6 py-20 lg:px-8 lg:py-28 dark:border-white/8"
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-12 max-w-2xl lg:mb-14">
-          <p className="font-mono text-[11px] font-medium tracking-[0.24em] text-[#A67C2E] uppercase dark:text-[#E5C158]">
-            Selected Work
-          </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal tracking-tight text-[#18181B] lg:text-5xl dark:text-[#F5F5F0]">
-            From real-world friction to AI-powered software.
-          </h2>
-        </div>
+        <Reveal direction="up">
+          <div className="mb-12 max-w-2xl lg:mb-14">
+            <p className="font-mono text-[11px] font-medium tracking-[0.24em] text-[#A67C2E] uppercase dark:text-[#E5C158]">
+              Selected Work
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-normal tracking-tight text-[#18181B] lg:text-5xl dark:text-[#F5F5F0]">
+              From real-world friction to AI-powered software.
+            </h2>
+          </div>
+        </Reveal>
 
-        {/* Bento Grid: 1 col mobile, 2 cols desktop (lg:) */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Card 1: Full-Width Featured Project (AutoBurse AI) */}
-          <article
-            className={cn(
-              'rounded-3xl border p-6 transition-all duration-300 lg:col-span-2 lg:p-10',
-              'border-[#E6E2D8] bg-white shadow-sm hover:border-[#A67C2E]/50',
-              'dark:border-white/10 dark:bg-[#17171B] dark:hover:border-[#E5C158]/45'
-            )}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E2D8] pb-5 dark:border-white/8">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#A67C2E] uppercase dark:text-[#E5C158]">
-                <Layers className="h-3.5 w-3.5" />
-                Featured · {FEATURED_PROJECT.category}
-              </span>
-              <span className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                {FEATURED_PROJECT.date}
-              </span>
-            </div>
+        {/* Stacked Project Cards: each card uses 1 col mobile, 2 cols desktop (left preview, right info) */}
+        <div className="flex flex-col gap-8">
+          {/* Card 1: Featured Project (AutoBurse) */}
+          <Reveal direction="left" delay={60}>
+            <article
+              className={cn(
+                'rounded-3xl border p-6 transition-all duration-300 lg:p-10',
+                'border-[#E6E2D8] bg-white shadow-sm hover:border-[#A67C2E]/50',
+                'dark:border-white/10 dark:bg-[#17171B] dark:hover:border-[#E5C158]/45'
+              )}
+            >
+              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10">
+                {/* Left Column: Clickable Preview Image */}
+                <ProjectPreview
+                  title={FEATURED_PROJECT.title}
+                  previewImage={FEATURED_PROJECT.previewImage}
+                  liveDemoUrl={FEATURED_PROJECT.liveDemoUrl}
+                />
 
-            <div className="mt-6">
-              <h3 className="font-serif text-2xl font-normal tracking-tight text-[#18181B] lg:text-4xl dark:text-[#F5F5F0]">
-                {FEATURED_PROJECT.title}
-              </h3>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#52525B] lg:text-base dark:text-[#A1A1AA]">
-                {FEATURED_PROJECT.summary}
-              </p>
-            </div>
+                {/* Right Column: Project Information */}
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E2D8] pb-5 dark:border-white/8">
+                    <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#A67C2E] uppercase dark:text-[#E5C158]">
+                      <Layers className="h-3.5 w-3.5" />
+                      Featured · {FEATURED_PROJECT.category}
+                    </span>
+                    <span className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                      {FEATURED_PROJECT.date}
+                    </span>
+                  </div>
 
-            <ul className="mt-7 space-y-3.5">
-              {FEATURED_PROJECT.highlights.map((point, index) => (
-                <li
-                  key={index}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-[#18181B]/85 lg:text-[15px] dark:text-[#F5F5F0]/85"
-                >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A67C2E] dark:bg-[#E5C158]" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+                  <div className="mt-6">
+                    <h3 className="font-serif text-2xl font-normal tracking-tight text-[#18181B] lg:text-4xl dark:text-[#F5F5F0]">
+                      {FEATURED_PROJECT.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#52525B] lg:text-base dark:text-[#A1A1AA]">
+                      {FEATURED_PROJECT.summary}
+                    </p>
+                  </div>
 
-            <div className="mt-8 flex flex-wrap gap-2">
-              {FEATURED_PROJECT.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className={cn(
-                    'rounded-full border px-3.5 py-1 font-mono text-xs',
-                    'border-[#E6E2D8] bg-[#FAF8F5] text-[#18181B]',
-                    'dark:border-white/12 dark:bg-white/[0.04] dark:text-[#F5F5F0]/85'
-                  )}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+                  <ul className="mt-6 space-y-3">
+                    {FEATURED_PROJECT.highlights.map((point, index) => (
+                      <li
+                        key={index}
+                        className="flex items-start gap-3 text-sm leading-relaxed text-[#18181B]/85 dark:text-[#F5F5F0]/85"
+                      >
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A67C2E] dark:bg-[#E5C158]" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-            <div className="mt-9 flex flex-col gap-3 border-t border-[#E6E2D8] pt-7 lg:flex-row lg:items-center dark:border-white/8">
-              <button
-                type="button"
-                onClick={() => setDemoModalOpen(true)}
-                className={cn(
-                  'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all active:scale-[0.98]',
-                  'bg-[#A67C2E] text-white hover:bg-[#8F6822]',
-                  'dark:bg-[#E5C158] dark:text-[#101013] dark:hover:bg-[#F2D272]'
-                )}
-              >
-                <ExternalLink className="h-4 w-4" />
-                Live Demo
-              </button>
+                  <TechStackList techStack={FEATURED_PROJECT.techStack} className="mt-7" />
 
-              <a
-                href={FEATURED_PROJECT.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  'inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition-all active:scale-[0.98]',
-                  'border-[#E6E2D8] text-[#18181B] hover:border-[#A67C2E] hover:text-[#A67C2E]',
-                  'dark:border-white/15 dark:text-[#F5F5F0] dark:hover:border-[#E5C158]/60 dark:hover:text-[#E5C158]'
-                )}
-              >
-                <GitHubIcon className="h-4 w-4" />
-                GitHub Repo
-              </a>
-            </div>
-          </article>
+                  <div className="mt-8 flex flex-col gap-3 border-t border-[#E6E2D8] pt-6 lg:flex-row lg:items-center dark:border-white/8">
+                    {FEATURED_PROJECT.liveDemoUrl && (
+                      <a
+                        href={FEATURED_PROJECT.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all active:scale-[0.98]',
+                          'bg-[#A67C2E] text-white hover:bg-[#8F6822]',
+                          'dark:bg-[#E5C158] dark:text-[#101013] dark:hover:bg-[#F2D272]'
+                        )}
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        {FEATURED_PROJECT.liveDemoLabel || 'Live Demo'}
+                      </a>
+                    )}
 
-          {/* Cards 2 & 3: Side-by-side 2-column Bento row */}
-          {/* {SECONDARY_PROJECTS.map((project) => (
-            <SecondaryProjectCard key={project.id} project={project} />
-          ))} */}
+                    {FEATURED_PROJECT.githubUrl && (
+                      <a
+                        href={FEATURED_PROJECT.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          'inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition-all active:scale-[0.98]',
+                          'border-[#E6E2D8] text-[#18181B] hover:border-[#A67C2E] hover:text-[#A67C2E]',
+                          'dark:border-white/15 dark:text-[#F5F5F0] dark:hover:border-[#E5C158]/60 dark:hover:text-[#E5C158]'
+                        )}
+                      >
+                        <GitHubIcon className="h-4 w-4" />
+                        GitHub Repo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+
+          {/* Secondary Projects: Each card alternates entrance direction on scroll */}
+          {SECONDARY_PROJECTS.map((project, index) => (
+            <Reveal
+              key={project.id}
+              direction={index % 2 === 0 ? 'right' : 'left'}
+              delay={80}
+            >
+              <SecondaryProjectCard project={project} />
+            </Reveal>
+          ))}
         </div>
       </div>
-
-      {demoModalOpen && <DemoPreviewModal onClose={() => setDemoModalOpen(false)} />}
     </section>
   );
 }
 
 /**
- * Bento Grid secondary card for CV projects 2 and 3 (NLP Complaints & Annual Business Report).
+ * Left-column project preview frame.
+ * Renders a clickable preview image when provided (opening liveDemoUrl in a new tab),
+ * or a clean reserved placeholder box when empty.
+ */
+function ProjectPreview({ title, previewImage, liveDemoUrl, onOpenModal }) {
+  const frameClasses = cn(
+    'group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border transition-all duration-300',
+    previewImage
+      ? 'border-[#E6E2D8] bg-[#FAF8F5] hover:border-[#A67C2E]/60 dark:border-white/10 dark:bg-[#101013] dark:hover:border-[#E5C158]/50'
+      : 'border-dashed border-[#E6E2D8] bg-[#FAF8F5]/60 dark:border-white/15 dark:bg-[#101013]/60'
+  );
+
+  if (!previewImage) {
+    return (
+      <div className={frameClasses} aria-label={`${title} preview space`}>
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 p-6 text-center">
+          <div
+            className={cn(
+              'flex h-12 w-12 items-center justify-center rounded-2xl border',
+              'border-[#E6E2D8] bg-white text-[#A67C2E]',
+              'dark:border-white/10 dark:bg-[#17171B] dark:text-[#E5C158]'
+            )}
+          >
+            <ImageIcon className="h-5 w-5" />
+          </div>
+          <span className="font-mono text-[11px] tracking-[0.18em] text-[#52525B] uppercase dark:text-[#A1A1AA]">
+            Preview Coming Soon
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  const imageContent = (
+    <>
+      <img
+        src={previewImage}
+        alt={`${title} preview`}
+        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <span
+        className={cn(
+          'pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] font-medium opacity-0 shadow-md transition-all duration-300 group-hover:opacity-100',
+          'bg-[#18181B]/90 text-white dark:bg-[#101013]/90 dark:text-[#E5C158]'
+        )}
+      >
+        <ExternalLink className="h-3 w-3" />
+        Open Preview
+      </span>
+    </>
+  );
+
+  if (liveDemoUrl) {
+    return (
+      <a
+        href={liveDemoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${title} live demo`}
+        className={frameClasses}
+      >
+        {imageContent}
+      </a>
+    );
+  }
+
+  if (onOpenModal) {
+    return (
+      <button
+        type="button"
+        onClick={onOpenModal}
+        aria-label={`Preview ${title}`}
+        className={cn(frameClasses, 'text-left')}
+      >
+        {imageContent}
+      </button>
+    );
+  }
+
+  return <div className={frameClasses}>{imageContent}</div>;
+}
+
+/** Shared tech-stack badge list. */
+function TechStackList({ techStack, className }) {
+  return (
+    <div className={cn('flex flex-wrap gap-2', className)}>
+      {techStack.map((tech) => (
+        <span
+          key={tech}
+          className={cn(
+            'rounded-full border px-3 py-1 font-mono text-[11px]',
+            'border-[#E6E2D8] bg-[#FAF8F5] text-[#18181B]',
+            'dark:border-white/12 dark:bg-white/[0.04] dark:text-[#F5F5F0]/85'
+          )}
+        >
+          {tech}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Project card for secondary projects (NLP Complaints & Superstore Business Report)
+ * with left preview column and right information column.
  */
 function SecondaryProjectCard({ project }) {
   return (
     <article
+      id={project.id}
       className={cn(
-        'flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 lg:p-8',
+        'rounded-3xl border p-6 transition-all duration-300 lg:p-8',
         'border-[#E6E2D8] bg-white shadow-sm hover:border-[#A67C2E]/50',
         'dark:border-white/10 dark:bg-[#17171B] dark:hover:border-[#E5C158]/45'
       )}
     >
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E2D8] pb-4 dark:border-white/8">
-          <span className="font-mono text-[11px] tracking-[0.18em] text-[#A67C2E] uppercase dark:text-[#E5C158]">
-            {project.category}
-          </span>
-          <span className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-            {project.date}
-          </span>
-        </div>
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10">
+        {/* Left Column: Clickable Preview Image or Reserved Space */}
+        <ProjectPreview
+          title={project.title}
+          previewImage={project.previewImage}
+          liveDemoUrl={project.liveDemoUrl}
+        />
 
-        <h3 className="mt-5 font-serif text-2xl font-normal tracking-tight text-[#18181B] dark:text-[#F5F5F0]">
-          {project.title}
-        </h3>
+        {/* Right Column: Project Information */}
+        <div className="flex flex-col justify-between">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E2D8] pb-4 dark:border-white/8">
+              <span className="font-mono text-[11px] tracking-[0.18em] text-[#A67C2E] uppercase dark:text-[#E5C158]">
+                {project.category}
+              </span>
+              <span className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                {project.date}
+              </span>
+            </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-          {project.summary}
-        </p>
+            <h3 className="mt-5 font-serif text-2xl font-normal tracking-tight text-[#18181B] lg:text-3xl dark:text-[#F5F5F0]">
+              {project.title}
+            </h3>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
+            <p className="mt-3 text-sm leading-relaxed text-[#52525B] lg:text-base dark:text-[#A1A1AA]">
+              {project.summary}
+            </p>
+
+            <TechStackList techStack={project.techStack} className="mt-6" />
+          </div>
+
+          <div className="mt-8 flex flex-col gap-3 border-t border-[#E6E2D8] pt-6 lg:flex-row lg:items-center dark:border-white/8">
+            <a
+              href={project.liveDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className={cn(
-                'rounded-full border px-3 py-1 font-mono text-[11px]',
-                'border-[#E6E2D8] bg-[#FAF8F5] text-[#18181B]',
-                'dark:border-white/12 dark:bg-white/[0.04] dark:text-[#F5F5F0]/85'
+                'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all active:scale-[0.98]',
+                'bg-[#A67C2E] text-white hover:bg-[#8F6822]',
+                'dark:bg-[#E5C158] dark:text-[#101013] dark:hover:bg-[#F2D272]'
               )}
             >
-              {tech}
-            </span>
-          ))}
+              <ExternalLink className="h-3.5 w-3.5" />
+              {project.liveDemoLabel}
+            </a>
+
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  'inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-xs font-medium transition-all active:scale-[0.98]',
+                  'border-[#E6E2D8] text-[#18181B] hover:border-[#A67C2E] hover:text-[#A67C2E]',
+                  'dark:border-white/15 dark:text-[#F5F5F0] dark:hover:border-[#E5C158]/60 dark:hover:text-[#E5C158]'
+                )}
+              >
+                <GitHubIcon className="h-3.5 w-3.5" />
+                GitHub Repo
+              </a>
+            )}
+          </div>
         </div>
-      </div>
-
-      <div className="mt-8 flex flex-col gap-3 border-t border-[#E6E2D8] pt-6 lg:flex-row lg:items-center dark:border-white/8">
-        <a
-          href={project.liveDemoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all active:scale-[0.98]',
-            'bg-[#A67C2E] text-white hover:bg-[#8F6822]',
-            'dark:bg-[#E5C158] dark:text-[#101013] dark:hover:bg-[#F2D272]'
-          )}
-        >
-          <ExternalLink className="h-3.5 w-3.5" />
-          {project.liveDemoLabel}
-        </a>
-
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            'inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-xs font-medium transition-all active:scale-[0.98]',
-            'border-[#E6E2D8] text-[#18181B] hover:border-[#A67C2E] hover:text-[#A67C2E]',
-            'dark:border-white/15 dark:text-[#F5F5F0] dark:hover:border-[#E5C158]/60 dark:hover:text-[#E5C158]'
-          )}
-        >
-          <GitHubIcon className="h-3.5 w-3.5" />
-          GitHub Repo
-        </a>
       </div>
     </article>
-  );
-}
-
-
-/**
- * Interactive pipeline preview modal triggered by the "Live Demo" button.
- * Demonstrates the exact receipt-to-JSON extraction & validation schema from the CV.
- */
-function DemoPreviewModal({ onClose }) {
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="autoburse-preview-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
-    >
-      <div
-        className={cn(
-          'relative w-full max-w-xl rounded-3xl border p-6 shadow-2xl lg:p-8',
-          'border-[#E6E2D8] bg-white text-[#18181B]',
-          'dark:border-[#E5C158]/35 dark:bg-[#17171B] dark:text-[#F5F5F0]'
-        )}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close preview modal"
-          className={cn(
-            'absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border transition-colors',
-            'border-[#E6E2D8] text-[#52525B] hover:border-[#A67C2E] hover:text-[#18181B]',
-            'dark:border-white/10 dark:text-[#A1A1AA] dark:hover:border-white/30 dark:hover:text-[#F5F5F0]'
-          )}
-        >
-          <X className="h-4 w-4" />
-        </button>
-
-        <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#A67C2E] uppercase dark:text-[#E5C158]">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          AutoBurse AI — Pipeline Preview
-        </span>
-
-        <h4
-          id="autoburse-preview-title"
-          className="mt-2 font-serif text-2xl font-normal text-[#18181B] dark:text-[#F5F5F0]"
-        >
-          Receipt-to-JSON Validation Output
-        </h4>
-
-        <p className="mt-2 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-          {FEATURED_PROJECT.liveDemoNote}
-        </p>
-
-        <pre
-          className={cn(
-            'mt-5 overflow-x-auto rounded-2xl border p-4 font-mono text-xs leading-relaxed',
-            'border-[#E6E2D8] bg-[#FAF8F5] text-[#18181B]',
-            'dark:border-white/10 dark:bg-[#101013] dark:text-[#F5F5F0]/90'
-          )}
-        >
-          {JSON.stringify(FEATURED_PROJECT.sampleExtraction, null, 2)}
-        </pre>
-
-        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:justify-end">
-          <a
-            href={FEATURED_PROJECT.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors',
-              'bg-[#A67C2E] text-white hover:bg-[#8F6822]',
-              'dark:bg-[#E5C158] dark:text-[#101013] dark:hover:bg-[#F2D272]'
-            )}
-          >
-            <GitHubIcon className="h-3.5 w-3.5" />
-            Inspect Source on GitHub
-          </a>
-          <button
-            type="button"
-            onClick={onClose}
-            className={cn(
-              'inline-flex items-center justify-center rounded-full border px-5 py-2.5 text-xs font-medium transition-colors',
-              'border-[#E6E2D8] text-[#18181B] hover:border-[#A67C2E]',
-              'dark:border-white/15 dark:text-[#F5F5F0] dark:hover:border-white/30'
-            )}
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
   );
 }

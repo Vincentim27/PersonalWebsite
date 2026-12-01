@@ -103,14 +103,14 @@ export const CAREER_PHASES = [
     phaseNumber: '04',
     title: 'Full Stack & AI Builder',
     period: '2026 – Present',
-    company: 'Independent Builder · Koding Up (Frontend)',
+    company: 'Independent Builder',
     location: 'Bandung, Indonesia (Remote)',
     roleDetail: 'AI Solutions & Full Stack Web Developer',
     story:
       'Combining business foundations, marketing intuition, and data expertise to build complete web applications powered by the React ecosystem and artificial intelligence.',
     achievements: [
       'Developing AI-powered business software with Python, FastAPI, Supabase (PostgreSQL, Row Level Security, Storage), and multimodal Vision-LLM APIs.',
-      'Advancing modern frontend craftsmanship with JavaScript and React through Koding Up (2026 – in progress).',
+      'Building scalable full-stack web applications and interactive user interfaces using React, Tailwind CSS, and modern JavaScript ecosystem.',
       'Translating real-world financial and operational bottlenecks into automated, audit-ready full-stack web products.',
     ],
     keySkills: ['React', 'Tailwind CSS', 'Python Backend', 'AI Integration'],
@@ -133,53 +133,51 @@ export const FEATURED_PROJECT = {
     'Designed a decoupled REST API (FastAPI) and Supabase PostgreSQL schema with Row Level Security, audit log, and private receipt storage; approved claims export to CSV for accounting software.',
   ],
   techStack: ['Python', 'FastAPI', 'Supabase', 'Vision-LLM', 'React'],
-  githubUrl: 'https://github.com/Vincentim27',
-  liveDemoNote:
-    'Live deployment URL is not published in the CV yet. Explore the interactive schema & validation preview below, or inspect the repository on GitHub.',
-  sampleExtraction: {
-    merchant: 'Kopi Nusantara Roastery',
-    date: '2026-11-18',
-    coa_category: 'Meals & Client Entertainment',
-    subtotal: 145000,
-    service_charge: 7250,
-    vat_pb1: 15225,
-    total: 167475,
-    sha256_duplicate_check: 'passed',
-    arithmetic_check: 'passed',
-    routing_decision: 'AUTO_APPROVED',
-  },
+  previewImage: '/AutoBurse.png',
+  githubUrl: 'https://github.com/Vincentim27/AutoBurse',
+  liveDemoUrl:
+      'https://auto-burse.vercel.app/',
+    liveDemoLabel: 'Live Demo',
 };
 
 /**
- * Secondary CV Projects for the 2-column Bento Grid row below AutoBurse AI.
- * All titles, dates, summaries, and links are sourced verbatim from CV_Vincent.pdf.
+ * Secondary Projects for the stacked 2-column (preview + info) layout below AutoBurse AI.
  */
 export const SECONDARY_PROJECTS = [
-  {
-    id: 'nlp-complaints',
-    title: 'Customer Complaints Classification (NLP)',
-    date: 'Feb 2023',
-    category: 'Natural Language Processing',
+    {
+    id: 'automated-sentiment-orchestrator',
+    title: 'Automated Sentiment & Executive Insight Pipeline',
+    date: 'Nov 2026',
+    category: 'AI Engineering & Data Pipeline',
     summary:
-      'NLP model that classifies customer complaints and routes them to the right team, replacing manual tagging; deployed on Hugging Face.',
-    techStack: ['Python', 'TensorFlow / Keras', 'NLP', 'Hugging Face'],
-    liveDemoUrl: 'https://huggingface.co/spaces/Vincentim27/M2P2_Vincent_TD',
-    liveDemoLabel: 'Live Demo',
-    githubUrl:
-      'https://github.com/H8-Assignments-Bay/p2---ftds-017-rmt---m2-Vincentim27',
+      'End-to-end automated pipeline that scrapes weekly community feedback, classifies sentiment using a custom Keras ANN model, and generates structured executive action plans via Langflow and Gemini.',
+    techStack: [
+      'Python',
+      'TensorFlow / Keras (ANN)',
+      'Gemini API',
+      'Langflow',
+      'Prefect',
+      'Supabase',
+      'FastAPI',
+      'React',
+    ],
+    previewImage: null,
+    liveDemoUrl: 'https://vercel.app', // Ganti dengan link demo kamu nanti
+    liveDemoLabel: 'Live Dashboard',
+    githubUrl: 'https://github.com', // Ganti dengan link repo GitHub kamu nanti
   },
+
   {
-    id: 'annual-business-report',
-    title: 'Annual Business Report',
+    id: 'superstore-business-report',
+    title: 'Superstore Business Report',
     date: 'Dec 2022',
-    category: 'Business Intelligence & Statistics',
+    category: 'Business Intelligence & Analytics',
     summary:
-      'Compared 2021 vs 2022 sales (top 3 buyers, top 3 products, top 5 cities), analyzed customer preferences with descriptive and inferential statistics, and delivered recommendations to grow 2023 sales.',
-    techStack: ['Python', 'Statistics', 'Data Analytics', 'Looker Studio'],
+      'Interactive Looker Studio sales dashboard tracking 2.3M in total sales, 286.4K total profit, and 37.9K units sold across 17 product types—featuring date and region filters, category and segment breakdowns, city-level profit mapping, top products by quantity, regional profit comparison, and period trends.',
+    techStack: ['Statistics', 'Data Analytics', 'Looker Studio'],
+    previewImage: '/Superstore.png',
     liveDemoUrl:
-      'https://lookerstudio.google.com/u/0/reporting/bae22814-1e83-4dae-8da2-9be349717b31/page/YOJ6C',
+      'https://datastudio.google.com/reporting/2fe864d4-6dd9-46f6-8c65-9b73728dcb89/page/vDHBG',
     liveDemoLabel: 'Live Demo',
-    githubUrl:
-      'https://github.com/H8-Assignments-Bay/p0---ftds017---rmt---m1-Vincentim27',
   },
 ];
