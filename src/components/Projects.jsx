@@ -1,4 +1,5 @@
-import { ExternalLink, Image as ImageIcon, Layers } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink, Image as ImageIcon, Layers, Play } from 'lucide-react';
 import { FEATURED_PROJECT, SECONDARY_PROJECTS } from '../data/portfolioData';
 import { cn } from '../utils/cn';
 import Reveal from './Reveal';
@@ -65,6 +66,7 @@ export default function Projects() {
                   title={FEATURED_PROJECT.title}
                   previewImage={FEATURED_PROJECT.previewImage}
                   liveDemoUrl={FEATURED_PROJECT.liveDemoUrl}
+                  videoId={FEATURED_PROJECT.videoId}
                 />
 
                 {/* Right Column: Project Information */}
@@ -161,7 +163,12 @@ export default function Projects() {
  * Renders a clickable preview image when provided (opening liveDemoUrl in a new tab),
  * or a clean reserved placeholder box when empty.
  */
-function ProjectPreview({ title, previewImage, liveDemoUrl, onOpenModal }) {
+function ProjectPreview({ title, previewImage, liveDemoUrl, onOpenModal, videoId }) {
+  // If a YouTube video is provided, show the click-to-play video preview instead
+  if (videoId) {
+    return <VideoPreview title={title} videoId={videoId} />;
+  }
+
   const frameClasses = cn(
     'group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border transition-all duration-300',
     previewImage
@@ -238,6 +245,69 @@ function ProjectPreview({ title, previewImage, liveDemoUrl, onOpenModal }) {
   }
 
   return <div className={frameClasses}>{imageContent}</div>;
+}
+
+/**
+ * Click-to-play YouTube preview.
+ * Shows the YouTube thumbnail with a play button; the real player only loads
+ * after a click, so the page stays fast and nothing breaks if the server is busy.
+ */
+function VideoPreview({ title, videoId }) {
+  const [playing, setPlaying] = useState(false);
+
+  const thumb = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+  const thumbFallback = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+
+  const frameClasses =
+    'group relative block aspect-video w-full overflow-hidden rounded-2xl border border-[#E6E2D8] bg-black dark:border-white/10';
+
+  if (playing) {
+    return (
+      <div className={frameClasses}>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
+          title={title}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full border-0"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => setPlaying(true)}
+      aria-label={`Play ${title} demo video`}
+      className={cn(frameClasses, 'cursor-pointer text-left')}
+    >
+      <img
+        src={thumb}
+        alt={`${title} demo thumbnail`}
+        loading="lazy"
+        onError={(e) => {
+          // maxresdefault doesn't exist for every video, so fall back
+          if (e.currentTarget.src !== thumbFallback) {
+            e.currentTarget.src = thumbFallback;
+          }
+        }}
+        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+      <span
+        className={cn(
+          'pointer-events-none absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-lg transition-transform duration-300 group-hover:scale-110',
+          'bg-[#A67C2E] text-white dark:bg-[#E5C158] dark:text-[#101013]'
+        )}
+      >
+        <Play className="ml-0.5 h-6 w-6 fill-current" />
+      </span>
+      <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1.5 font-mono text-[11px] font-medium text-white">
+        Watch demo
+      </span>
+    </button>
+  );
 }
 
 /** Shared tech-stack badge list. */

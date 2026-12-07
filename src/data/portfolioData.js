@@ -134,6 +134,7 @@ export const FEATURED_PROJECT = {
   ],
   techStack: ['Python', 'FastAPI', 'Supabase', 'Vision-LLM', 'React'],
   previewImage: '/AutoBurse.png',
+  videoId: '3eiY-AqP3D8', // YouTube demo video (shows as click-to-play instead of previewImage)
   githubUrl: 'https://github.com/Vincentim27/AutoBurse',
   liveDemoUrl:
       'https://auto-burse.vercel.app/',
