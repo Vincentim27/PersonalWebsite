@@ -144,28 +144,31 @@ export const FEATURED_PROJECT = {
  * Secondary Projects for the stacked 2-column (preview + info) layout below AutoBurse AI.
  */
 export const SECONDARY_PROJECTS = [
-    {
-    id: 'automated-sentiment-orchestrator',
-    title: 'Automated Sentiment & Executive Insight Pipeline',
-    date: 'Nov 2026',
-    category: 'AI Engineering & Data Pipeline',
-    summary:
-      'End-to-end automated pipeline that scrapes weekly community feedback, classifies sentiment using a custom Keras ANN model, and generates structured executive action plans via Langflow and Gemini.',
-    techStack: [
-      'Python',
-      'TensorFlow / Keras (ANN)',
-      'Gemini API',
-      'Langflow',
-      'Prefect',
-      'Supabase',
-      'FastAPI',
-      'React',
-    ],
-    previewImage: null,
-    liveDemoUrl: 'https://vercel.app', // Ganti dengan link demo kamu nanti
-    liveDemoLabel: 'Live Dashboard',
-    githubUrl: 'https://github.com', // Ganti dengan link repo GitHub kamu nanti
-  },
+  // {
+  // id: 'automated-sentiment-orchestrator',
+  // title: 'SentiPulse: Automated Sentiment & Executive Insight Pipeline',
+  // date: 'Dec 2026',
+  // category: 'AI Engineering & Data Pipeline',
+  // summary:
+  //   'End-to-end weekly pipeline that collects public user feedback, classifies sentiment with a custom Keras ANN trained on labeled data, clusters negative comments into complaint themes with K-Means, and turns the results into a structured executive action plan via Gemini and Langflow. Includes a live dashboard and a stateless playground for testing any text.',
+  // techStack: [
+  //   'Python',
+  //   'TensorFlow / Keras (ANN)',
+  //   'scikit-learn (TF-IDF, K-Means)',
+  //   'Gemini API',
+  //   'Langflow',
+  //   'Prefect',
+  //   'GitHub Actions',
+  //   'Supabase',
+  //   'FastAPI',
+  //   'React',
+  //   'Vercel',
+  // ],
+  // previewImage: null,
+  // liveDemoUrl: 'https://vercel.app', // Replace with your real demo link
+  // liveDemoLabel: 'Live Dashboard',
+  // githubUrl: 'https://github.com/Vincentim27/SentiPulse',
+  // },
 
   {
     id: 'superstore-business-report',
